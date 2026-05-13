@@ -23,4 +23,14 @@ public class EmployeeController {
     public List<Employee> getEmployees() {
         return service.getAllEmployees();
     }
+    @PutMapping("/{id}")
+    public Employee updateEmployee(@PathVariable Long id,
+                                   @RequestBody Employee employee) {
+        return service.updateEmployee(id, employee);
+    }
+
+    @DeleteMapping("/{id}")
+    public String deleteEmployee(@PathVariable Long id) {
+        return service.deleteEmployee(id);
+    }
 }

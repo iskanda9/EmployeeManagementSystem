@@ -20,4 +20,18 @@ public class EmployeeService {
     public List<Employee> getAllEmployees() {
         return repository.findAll();
     }
+    public Employee updateEmployee(Long id, Employee employee) {
+        Employee existingEmployee = repository.findById(id).orElse(null);
+
+        existingEmployee.setName(employee.getName());
+        existingEmployee.setDepartment(employee.getDepartment());
+        existingEmployee.setSalary(employee.getSalary());
+
+        return repository.save(existingEmployee);
+    }
+
+    public String deleteEmployee(Long id) {
+        repository.deleteById(id);
+        return "Employee deleted successfully";
+    }
 }
